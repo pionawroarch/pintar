@@ -2,6 +2,8 @@ const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 /* muzyka i odgłosy (WebAudio) muszą ruszyć bez wcześniejszego kliknięcia i działać w tle */
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+/* mapy Gigant i Imperium: więcej pamięci dla JavaScriptu (domyślnie ok. 4 GB) */
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=12288');
 function createWindow() {
   const win = new BrowserWindow({
     width: 1920, height: 1080, minWidth: 900, minHeight: 600,
